@@ -2,3 +2,6 @@
 **/bin/
 **/obj/
 .vs/
+Persistence/Migrations/20261216072430_InitialCreate.cs
+Persistence/Migrations/20261216072430_InitialCreate.Designer.cs
+Persistence/Migrations/AppDbContextModelSnapshot.cs
