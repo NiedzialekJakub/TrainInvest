@@ -5,3 +5,6 @@
 Persistence/Migrations/20261216072430_InitialCreate.cs
 Persistence/Migrations/20261216072430_InitialCreate.Designer.cs
 Persistence/Migrations/AppDbContextModelSnapshot.cs
+Api/traininvest.db
+Api/traininvest.db-shm
+Api/traininvest.db-wal
