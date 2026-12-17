@@ -3,15 +3,17 @@ using Domain;
 using Persistence;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Appliaction.CurrenciesList.Queries;
+using MediatR;
 
 namespace Api.Controllers;
 
-public class CurrenciesController(AppDbContext context) : BaseApiController
+public class CurrenciesController(AppDbContext context, IMediator mediator) : BaseApiController
 {
     [HttpGet]
     public async Task<ActionResult<List<Currencies>>> GetCurrencies()
     {
-        return await context.Currencies.ToListAsync();
+        return await mediator.Send(new GetCurrenciesList.Query());
     }
 
     [HttpGet("{id}")]
