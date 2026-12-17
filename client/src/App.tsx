@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 
 function App() {
 
-  const [currencies, setCurrencies] = useState([]);
+  const [currencies, setCurrencies] = useState<Currencies[]>([]);
 
   useEffect(() => {
     fetch('https://localhost:5001/api/currencies')
