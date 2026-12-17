@@ -1,3 +1,5 @@
+import { List, ListItem, ListItemText } from "@mui/material";
+import Typography from "@mui/material/Typography";
 import { useEffect, useState } from "react"
 
 function App() {
@@ -12,14 +14,16 @@ function App() {
   }, []);
 
   return (
-    <div>
-      <h3 className="app" style={{ color: 'red'}}>Train Invest</h3>
-      <ul>
-        {currencies.map((currency) => (
-          <li key={currency.id}>{currency.name}</li>
+    <>
+      <Typography variant="h3">Train Invest</Typography>
+      <List>
+        {currencies.map(currency => (
+          <ListItem key={currency.id}>
+            <ListItemText>{currency.name}</ListItemText>
+          </ListItem>
         ))}
-      </ul>
-    </div>
+      </List>
+    </>
   )
 }
 
