@@ -1,5 +1,6 @@
 import { List, ListItem, ListItemText } from "@mui/material";
 import Typography from "@mui/material/Typography";
+import axios from "axios";
 import { useEffect, useState } from "react"
 
 function App() {
@@ -7,9 +8,8 @@ function App() {
   const [currencies, setCurrencies] = useState<Currencies[]>([]);
 
   useEffect(() => {
-    fetch('https://localhost:5001/api/currencies')
-      .then(response => response.json())
-      .then(data => setCurrencies(data))
+    axios.get<Currencies[]>('https://localhost:5001/api/currencies')
+      .then(response => setCurrencies(response.data))
       .catch(error => console.error('Error fetching currencies:', error));
   }, []);
 
