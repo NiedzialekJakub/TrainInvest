@@ -1,7 +1,7 @@
-import { List, ListItem, ListItemText } from "@mui/material";
-import Typography from "@mui/material/Typography";
+import { Container, CssBaseline, List, ListItem, ListItemText } from "@mui/material";
 import axios from "axios";
 import { useEffect, useState } from "react"
+import NavBar from "./NavBar";
 
 function App() {
 
@@ -15,14 +15,17 @@ function App() {
 
   return (
     <>
-      <Typography variant="h3">Train Invest</Typography>
-      <List>
-        {currencies.map(currency => (
-          <ListItem key={currency.id}>
-            <ListItemText>{currency.name}</ListItemText>
-          </ListItem>
-        ))}
-      </List>
+    <CssBaseline/>
+      <NavBar/>
+      <Container maxWidth='xl' sx={{mt: 3}}>
+        <List>
+          {currencies.map(currency => (
+            <ListItem key={currency.id}>
+              <ListItemText>{currency.name}</ListItemText>
+            </ListItem>
+          ))}
+        </List>
+      </Container>
     </>
   )
 }
