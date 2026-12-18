@@ -1,4 +1,4 @@
-import { CssBaseline, List, ListItem, ListItemText } from "@mui/material";
+import { Container, CssBaseline, List, ListItem, ListItemText } from "@mui/material";
 import axios from "axios";
 import { useEffect, useState } from "react"
 import NavBar from "./NavBar";
@@ -17,13 +17,15 @@ function App() {
     <>
     <CssBaseline/>
       <NavBar/>
-      <List>
-        {currencies.map(currency => (
-          <ListItem key={currency.id}>
-            <ListItemText>{currency.name}</ListItemText>
-          </ListItem>
-        ))}
-      </List>
+      <Container maxWidth='xl' sx={{mt: 3}}>
+        <List>
+          {currencies.map(currency => (
+            <ListItem key={currency.id}>
+              <ListItemText>{currency.name}</ListItemText>
+            </ListItem>
+          ))}
+        </List>
+      </Container>
     </>
   )
 }
