@@ -8,3 +8,5 @@ Persistence/Migrations/AppDbContextModelSnapshot.cs
 Api/traininvest.db
 Api/traininvest.db-shm
 Api/traininvest.db-wal
+Persistence/Migrations/20261218173633_CurrenciesDomain.cs
+Persistence/Migrations/20261218173633_CurrenciesDomain.Designer.cs
