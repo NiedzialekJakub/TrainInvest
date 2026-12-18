@@ -1,7 +1,7 @@
-import { List, ListItem, ListItemText } from "@mui/material";
-import Typography from "@mui/material/Typography";
+import { CssBaseline, List, ListItem, ListItemText } from "@mui/material";
 import axios from "axios";
 import { useEffect, useState } from "react"
+import NavBar from "./NavBar";
 
 function App() {
 
@@ -15,7 +15,8 @@ function App() {
 
   return (
     <>
-      <Typography variant="h3">Train Invest</Typography>
+    <CssBaseline/>
+      <NavBar/>
       <List>
         {currencies.map(currency => (
           <ListItem key={currency.id}>
