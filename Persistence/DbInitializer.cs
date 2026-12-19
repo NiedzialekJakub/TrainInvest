@@ -8,10 +8,6 @@ public class DbInitializer
 {
     public static async Task SeedData(AppDbContext context)
     {
-        if(context.Currencies.Any())
-        {
-            return;
-        }
 
         var currencies = new List<Currencies>
         {
