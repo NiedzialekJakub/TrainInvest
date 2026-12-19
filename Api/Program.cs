@@ -1,4 +1,7 @@
+using Appliaction.CurrenciesList.Commands;
 using Appliaction.CurrenciesList.Queries;
+using Infrastructure;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 
@@ -12,6 +15,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 {
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
+
+builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddCors();
 
@@ -32,6 +37,20 @@ catch (Exception ex)
 {
     var logger = services.GetRequiredService<ILogger<Program>>();
     logger.LogError(ex, "An error occurred while migrating or seeding the database.");
+}
+
+try
+{
+    var mediator = services.GetRequiredService<IMediator>();
+    var added = await mediator.Send(new ImportCurrencyRates.Command());
+
+    services.GetRequiredService<ILogger<Program>>()
+        .LogInformation("Zaimportowano {Count} kursów walut z NBP", added);
+}
+catch (Exception ex)
+{
+    services.GetRequiredService<ILogger<Program>>()
+        .LogError(ex, "Nie udało się zaimportować kursów z NBP");
 }
 
 // Configure the HTTP request pipeline.
