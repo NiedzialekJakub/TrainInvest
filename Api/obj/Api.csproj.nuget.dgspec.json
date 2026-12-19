@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\TrainInvest\\api\\Api.csproj": {}
+    "D:\\TrainInvest\\API\\Api.csproj": {}
   },
   "projects": {
-    "D:\\TrainInvest\\api\\Api.csproj": {
+    "D:\\TrainInvest\\API\\Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\TrainInvest\\api\\Api.csproj",
+        "projectUniqueName": "D:\\TrainInvest\\API\\Api.csproj",
         "projectName": "Api",
-        "projectPath": "D:\\TrainInvest\\api\\Api.csproj",
+        "projectPath": "D:\\TrainInvest\\API\\Api.csproj",
         "packagesPath": "C:\\Users\\jakub\\.nuget\\packages\\",
-        "outputPath": "D:\\TrainInvest\\api\\obj\\",
+        "outputPath": "D:\\TrainInvest\\API\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
