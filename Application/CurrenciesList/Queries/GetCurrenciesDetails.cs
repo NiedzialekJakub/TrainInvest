@@ -4,6 +4,8 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Persistence;
 
+namespace Application.CurrenciesList.Queries;
+
 public class GetCurrenciesDetails
 {
     public class Query : IRequest<Currencies>

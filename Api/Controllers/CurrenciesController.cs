@@ -1,7 +1,7 @@
 using System;
 using Domain;
 using Microsoft.AspNetCore.Mvc;
-using Appliaction.CurrenciesList.Queries;
+using Application.CurrenciesList.Queries;
 using MediatR;
 
 namespace Api.Controllers;

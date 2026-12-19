@@ -8,3 +8,13 @@ Persistence/Migrations/AppDbContextModelSnapshot.cs
 Api/traininvest.db
 Api/traininvest.db-shm
 Api/traininvest.db-wal
+Persistence/Migrations/20261218173633_CurrenciesDomain.cs
+Persistence/Migrations/20261218173633_CurrenciesDomain.Designer.cs
+Persistence/Migrations/20261219142635_RatesUniqueIndex.cs
+Persistence/Migrations/20261219142635_RatesUniqueIndex.Designer.cs
+Persistence/Migrations/20261219142857_Fix.cs
+Persistence/Migrations/20261219142857_Fix.Designer.cs
+Persistence/Migrations/20261219143416_FixNotDeleting.cs
+Persistence/Migrations/20261219143416_FixNotDeleting.Designer.cs
+Persistence/Migrations/20261219143958_FixNotSavingNewCurrencies.Designer.cs
+Persistence/Migrations/20261219143958_FixNotSavingNewCurrencies.cs
