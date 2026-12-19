@@ -53,7 +53,7 @@ public class DbInitializer
         var missing = currencies.Where(c => !existing.Contains(c.Shortcut)).ToList();
 
         if (missing.Count == 0) return;
-        await context.Currencies.AddRangeAsync(currencies);
+        await context.Currencies.AddRangeAsync(missing);
         await context.SaveChangesAsync();
     }
 }

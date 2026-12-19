@@ -22,22 +22,11 @@ public class ImportCurrencyRates
             var currencyIds = await context.Currencies
                 .ToDictionaryAsync(c => c.Shortcut, c => c.Id, StringComparer.OrdinalIgnoreCase, ct);
 
-            var minDate = externalRates.Min(r => r.Date).ToDateTime(TimeOnly.MinValue);
-
-            var existing = (await context.CurrenciesRates
-                    .Where(r => r.Date >= minDate)
-                    .Select(r => new { r.CurrencyId, r.Date })
-                    .ToListAsync(ct))
-                .Select(r => (r.CurrencyId, Date: DateOnly.FromDateTime(r.Date)))
-                .ToHashSet();
-
             var newRates = new List<CurrenciesRates>();
 
             foreach (var rate in externalRates)
             {
                 if (!currencyIds.TryGetValue(rate.Code, out var currencyId)) continue;
-
-                if (existing.Contains((currencyId, rate.Date))) continue;
 
                 newRates.Add(new CurrenciesRates
                 {
@@ -47,10 +36,13 @@ public class ImportCurrencyRates
                 });
             }
 
-            if (newRates.Count == 0) return 0;
+            await using var transaction = await context.Database.BeginTransactionAsync(ct);
 
+            await context.CurrenciesRates.ExecuteDeleteAsync(ct);
             await context.CurrenciesRates.AddRangeAsync(newRates, ct);
             await context.SaveChangesAsync(ct);
+
+            await transaction.CommitAsync(ct);
 
             return newRates.Count;
         }
