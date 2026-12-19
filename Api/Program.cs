@@ -1,5 +1,5 @@
-using Appliaction.CurrenciesList.Commands;
-using Appliaction.CurrenciesList.Queries;
+using Application.CurrenciesList.Commands;
+using Application.CurrenciesList.Queries;
 using Infrastructure;
 using MediatR;
 using Microsoft.EntityFrameworkCore;

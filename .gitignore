@@ -16,3 +16,5 @@ Persistence/Migrations/20261219142857_Fix.cs
 Persistence/Migrations/20261219142857_Fix.Designer.cs
 Persistence/Migrations/20261219143416_FixNotDeleting.cs
 Persistence/Migrations/20261219143416_FixNotDeleting.Designer.cs
+Persistence/Migrations/20261219143958_FixNotSavingNewCurrencies.Designer.cs
+Persistence/Migrations/20261219143958_FixNotSavingNewCurrencies.cs
