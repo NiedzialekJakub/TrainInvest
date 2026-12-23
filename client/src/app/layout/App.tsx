@@ -6,10 +6,10 @@ import CurrenciesDashboard from "../../features/currencies/dashboard/CurrenciesD
 
 function App() {
 
-  const [currencies, setCurrencies] = useState<Currencies[]>([]);
+  const [currencies, setCurrencies] = useState<Currency[]>([]);
 
   useEffect(() => {
-    axios.get<Currencies[]>('https://localhost:5001/api/currencies')
+    axios.get<Currency[]>('https://localhost:5001/api/currencies')
       .then(response => setCurrencies(response.data))
       .catch(error => console.error('Error fetching currencies:', error));
   }, []);

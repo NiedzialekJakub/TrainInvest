@@ -1,7 +1,7 @@
 import { Grid, List, ListItem, ListItemText } from "@mui/material";
 
 type Props = {
-    currencies: Currencies[]
+    currencies: Currency[]
 }
 
 export default function CurrenciesDashboard({currencies}: Props) {
