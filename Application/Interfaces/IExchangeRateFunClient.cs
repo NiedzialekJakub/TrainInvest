@@ -1,8 +1,8 @@
-namespace Appliaction.Interfaces;
+namespace Application.Interfaces;
 
-public record LiveRate(string Code, DateOnly Date, double Rate);
+public record ExternalLiveRate(string Code, DateTime Timestamp, double Rate);
 
 public interface IExchangeRateFunClient
 {
-    Task<List<LiveRate>> GetLiveRatesAsync(string baseCurrency, CancellationToken ct);
+    Task<List<ExternalLiveRate>> GetLiveRatesAsync(string baseCurrency, CancellationToken ct);
 }
