@@ -1,5 +1,6 @@
 using Application.CurrenciesList.Commands;
 using Application.CurrenciesList.Queries;
+using Application.CurrenciesLiveRates.Commands;
 using Infrastructure;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -51,6 +52,20 @@ catch (Exception ex)
 {
     services.GetRequiredService<ILogger<Program>>()
         .LogError(ex, "Nie udało się zaimportować kursów z NBP");
+}
+
+try
+{
+    var mediator = services.GetRequiredService<IMediator>();
+    var updated = await mediator.Send(new ImportCurrenciesLiveRates.Command());
+
+    services.GetRequiredService<ILogger<Program>>()
+        .LogInformation("Updated {Count} live currencies", updated);
+}
+catch(Exception ex)
+{
+    services.GetRequiredService<ILogger<Program>>()
+        .LogError(ex, "Error ocurred during download live currencies");
 }
 
 // Configure the HTTP request pipeline.
