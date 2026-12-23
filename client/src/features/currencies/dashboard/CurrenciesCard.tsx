@@ -1,4 +1,4 @@
-import { Button, Card, CardActions, CardContent, Typography } from "@mui/material"
+import { Button, Card, CardActions, CardContent, CardMedia, Typography } from "@mui/material"
 
 type Props = {
     currency: Currency
@@ -13,6 +13,7 @@ export default function CurrenciesCard({currency, currencyLiveRate}: Props) {
             <Typography variant="subtitle1">{currency.shortcut}</Typography>
             <Typography variant="body2">{currencyLiveRate?.rate}</Typography>
             <Typography variant="body2">Rate from: {currencyLiveRate?.date}</Typography>
+            <CardMedia component="img" src={`/images/${currency.shortcut}.jpg`}/>
         </CardContent>
         <CardActions sx={{display: 'flex', justifyContent: 'space-between', pb: 2}}>
             <Button size="medium" sx={{background: '#ae2168', color: 'white'}}>Show Details</Button>
