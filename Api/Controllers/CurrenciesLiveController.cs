@@ -11,4 +11,10 @@ public class CurrenciesLiveController : BaseApiController
     {
         return await Mediator.Send(new GetCurrenciesLiveRates.Query());
     }
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<CurrenciesLiveRate>> GetLiveCurrency(string id)
+    {
+        return await Mediator.Send(new GetCurrencyLiveRate.Query{Id = id});
+    }
 }
