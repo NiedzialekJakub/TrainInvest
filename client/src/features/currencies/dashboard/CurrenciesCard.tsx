@@ -7,15 +7,15 @@ type Props = {
 
 export default function CurrenciesCard({currency, currencyLiveRate}: Props) {
   return (
-    <Card sx={{borderRadius: 3}}>
-        <CardContent>
+    <Card sx={{borderRadius: 3, background: '#e2e8f071'}}>
+        <CardContent sx={{color: 'white'}}>
             <Typography variant="h5">{currency.name}</Typography>
             <Typography variant="subtitle1">{currency.shortcut}</Typography>
             <Typography variant="body2">{currencyLiveRate?.rate}</Typography>
             <Typography variant="body2">Rate from: {currencyLiveRate?.date}</Typography>
         </CardContent>
         <CardActions sx={{display: 'flex', justifyContent: 'space-between', pb: 2}}>
-            <Button size="medium" variant="contained">Show Details</Button>
+            <Button size="medium" sx={{background: '#ae2168', color: 'white'}}>Show Details</Button>
         </CardActions>
     </Card>
   )

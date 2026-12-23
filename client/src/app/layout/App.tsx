@@ -1,4 +1,4 @@
-import { Container, CssBaseline} from "@mui/material";
+import { Box, Container, CssBaseline} from "@mui/material";
 import axios from "axios";
 import { useEffect, useState } from "react"
 import NavBar from "./NavBar";
@@ -22,13 +22,13 @@ function App() {
   }, []);
 
   return (
-    <>
+    <Box sx={{bgcolor: '#18181b'}}>
     <CssBaseline/>
       <NavBar/>
       <Container maxWidth='xl' sx={{mt: 3}}>
         <CurrenciesDashboard currencies={currencies} currenciesLiverates={currenciesLiveRates}/>
       </Container>
-    </>
+    </Box>
   )
 }
 
