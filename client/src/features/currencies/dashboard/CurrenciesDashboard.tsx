@@ -1,20 +1,16 @@
-import { Grid, List, ListItem, ListItemText } from "@mui/material";
+import { Grid} from "@mui/material";
+import CurrenciesList from "./CurrenciesList";
 
 type Props = {
     currencies: Currency[]
+    currenciesLiverates: CurrencyLiveRate[]
 }
 
-export default function CurrenciesDashboard({currencies}: Props) {
+export default function CurrenciesDashboard({currencies, currenciesLiverates}: Props) {
   return (
     <Grid container>
         <Grid size={9}>
-            <List>
-            {currencies.map(currency => (
-                <ListItem key={currency.id}>
-                <ListItemText>{currency.name}</ListItemText>
-                </ListItem>
-            ))}
-            </List>
+            <CurrenciesList currencies={currencies} currenciesLiveRates={currenciesLiverates}/>
         </Grid>
     </Grid>
   )

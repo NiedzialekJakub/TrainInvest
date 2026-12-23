@@ -7,6 +7,7 @@ import CurrenciesDashboard from "../../features/currencies/dashboard/CurrenciesD
 function App() {
 
   const [currencies, setCurrencies] = useState<Currency[]>([]);
+  const [currenciesLiveRates, setCurrenciesLiveRates] = useState<CurrencyLiveRate[]>([]);
 
   useEffect(() => {
     axios.get<Currency[]>('https://localhost:5001/api/currencies')
@@ -14,12 +15,18 @@ function App() {
       .catch(error => console.error('Error fetching currencies:', error));
   }, []);
 
+  useEffect(() => {
+    axios.get<CurrencyLiveRate[]>('https://localhost:5001/api/currencieslive')
+      .then(response => setCurrenciesLiveRates(response.data))
+      .catch(error => console.error('Error fetching live rates: ', error));
+  }, []);
+
   return (
     <>
     <CssBaseline/>
       <NavBar/>
       <Container maxWidth='xl' sx={{mt: 3}}>
-        <CurrenciesDashboard currencies={currencies}/>
+        <CurrenciesDashboard currencies={currencies} currenciesLiverates={currenciesLiveRates}/>
       </Container>
     </>
   )
