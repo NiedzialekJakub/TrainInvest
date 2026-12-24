@@ -1,4 +1,4 @@
-import { Button, Card, CardActions, CardContent, CardMedia, Typography } from "@mui/material"
+import { Box, Button, Card, CardActions, CardContent, CardMedia, Typography } from "@mui/material"
 
 type Props = {
     currency: Currency
@@ -6,18 +6,62 @@ type Props = {
 }
 
 export default function CurrenciesCard({currency, currencyLiveRate}: Props) {
-  return (
-    <Card sx={{borderRadius: 3, background: '#e2e8f071'}}>
-        <CardContent sx={{color: 'white'}}>
-            <Typography variant="h5">{currency.name}</Typography>
-            <Typography variant="subtitle1">{currency.shortcut}</Typography>
-            <Typography variant="body2">{currencyLiveRate?.rate}</Typography>
-            <Typography variant="body2">Rate from: {currencyLiveRate?.date}</Typography>
-            <CardMedia component="img" src={`/images/${currency.shortcut}.jpg`}/>
-        </CardContent>
-        <CardActions sx={{display: 'flex', justifyContent: 'space-between', pb: 2}}>
-            <Button size="medium" sx={{background: '#ae2168', color: 'white'}}>Show Details</Button>
-        </CardActions>
-    </Card>
+    const formattedRate = currencyLiveRate?.rate !== undefined ? Number(currencyLiveRate.rate).toFixed(4) : "-";
+    const formattedDate = currencyLiveRate?.date ? new Date(currencyLiveRate.date).toLocaleDateString("pl-PL") : "-";
+
+    return (
+        <Card sx={{
+            width: 400,
+            borderRadius: 10, 
+            background: '#e2e8f071', 
+            display: 'flex', 
+            justifyContent: "space-between",
+            alignItems: "stretch",
+            gap: 2,
+            color: "white",
+            border: "1px solid rgba(238, 6, 141, 0.95)",
+            borderWidth: 4
+            }}>
+                <Box sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
+                    flex: 1,
+                    minWidth: 0,
+                    ml: 3
+                    }}>
+                    <CardContent >
+                        <Typography noWrap variant="h5">{currency.name}</Typography>
+                        <Typography variant="subtitle1">{currency.shortcut}</Typography>
+                        <Typography variant="body2">Rate: {formattedRate}</Typography>
+                        <Typography variant="body2">Rate from: {formattedDate}</Typography>
+                    </CardContent>
+
+                    <CardActions sx={{display: 'flex', justifyContent: 'space-between', pb: 2}}>
+                        <Button 
+                        size="medium" 
+                        sx={{background: '#ae2168', color: 'white', border: "1px solid #18181b", borderWidth: 3, borderRadius: 7}}>
+                            Show Details
+                            </Button>
+                    </CardActions>
+                </Box>
+
+                <Box sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                    width: 104,
+                    mr: 3
+                }}>
+                    <CardMedia 
+                    component="img" 
+                    height="80" 
+                    sx={{objectFit: "fill", border: "1px solid rgba(238, 6, 141, 0.95)", borderWidth: 3, borderRadius: 7}} 
+                    src={`/images/${currency.shortcut}.jpg`}
+                    />
+                </Box>
+
+        </Card>
   )
 }

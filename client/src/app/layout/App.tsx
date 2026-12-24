@@ -25,7 +25,7 @@ function App() {
     <Box sx={{bgcolor: '#18181b'}}>
     <CssBaseline/>
       <NavBar/>
-      <Container maxWidth='xl' sx={{mt: 3}}>
+      <Container maxWidth='xl' sx={{mt: 3, ml: 2, mr: 1}}>
         <CurrenciesDashboard currencies={currencies} currenciesLiverates={currenciesLiveRates}/>
       </Container>
     </Box>

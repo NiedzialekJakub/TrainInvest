@@ -9,7 +9,7 @@ type Props = {
 export default function CurrenciesDashboard({currencies, currenciesLiverates}: Props) {
   return (
     <Grid container>
-        <Grid size={9}>
+        <Grid size={12}>
             <CurrenciesList currencies={currencies} currenciesLiveRates={currenciesLiverates}/>
         </Grid>
     </Grid>
