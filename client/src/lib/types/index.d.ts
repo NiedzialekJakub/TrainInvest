@@ -10,3 +10,10 @@ type CurrencyLiveRate = {
     date: string;
     rate: number;
 }
+
+type CurrencyRateHistory = {
+    id: string;
+    currencyId: string;
+    date: string;
+    rate: number;    
+}

@@ -8,6 +8,7 @@ function App() {
 
   const [currencies, setCurrencies] = useState<Currency[]>([]);
   const [currenciesLiveRates, setCurrenciesLiveRates] = useState<CurrencyLiveRate[]>([]);
+  const [currenciesRatesHistory, setCurrenciesRatesHistory] = useState<CurrencyRateHistory[]>([]);
 
   useEffect(() => {
     axios.get<Currency[]>('https://localhost:5001/api/currencies')
@@ -21,12 +22,22 @@ function App() {
       .catch(error => console.error('Error fetching live rates: ', error));
   }, []);
 
+  useEffect(() => {
+    axios.get<CurrencyRateHistory[]>('https://localhost:5001/api/currencieshistory')
+      .then(response => setCurrenciesRatesHistory(response.data))
+      .catch(error => console.error('Error fetching rates history: ', error));
+  }, []);
+
   return (
     <Box sx={{bgcolor: '#18181b'}}>
     <CssBaseline/>
       <NavBar/>
       <Container maxWidth='xl' sx={{mt: 3, ml: 2, mr: 1}}>
-        <CurrenciesDashboard currencies={currencies} currenciesLiverates={currenciesLiveRates}/>
+        <CurrenciesDashboard 
+        currencies={currencies} 
+        currenciesLiverates={currenciesLiveRates} 
+        currenciesRatesHistory={currenciesRatesHistory}
+        />
       </Container>
     </Box>
   )

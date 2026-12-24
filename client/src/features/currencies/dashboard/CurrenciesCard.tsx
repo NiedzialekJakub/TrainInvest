@@ -3,11 +3,13 @@ import { Box, Button, Card, CardActions, CardContent, CardMedia, Typography } fr
 type Props = {
     currency: Currency
     currencyLiveRate?: CurrencyLiveRate
+    currenciesRatesHistory: CurrencyRateHistory[]
 }
 
-export default function CurrenciesCard({currency, currencyLiveRate}: Props) {
+export default function CurrenciesCard({currency, currencyLiveRate, currenciesRatesHistory}: Props) {
     const formattedRate = currencyLiveRate?.rate !== undefined ? Number(currencyLiveRate.rate).toFixed(4) : "-";
-    const formattedDate = currencyLiveRate?.date ? new Date(currencyLiveRate.date).toLocaleDateString("pl-PL") : "-";
+    const formattedDate = currencyLiveRate?.date ? new Date(currencyLiveRate.date).toLocaleString("pl-PL") : "-";
+    const lastExchangeRateFromHistory = currenciesRatesHistory.at(-1);
 
     return (
         <Card sx={{
