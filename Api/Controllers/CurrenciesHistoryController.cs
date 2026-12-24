@@ -11,4 +11,10 @@ public class CurrenciesHistoryController : BaseApiController
     {
         return await Mediator.Send(new GetCurrencyRateHistory.Query{Id = id});
     }
+
+    [HttpGet]
+    public async Task<ActionResult<List<CurrenciesRates>>> GetCurrenciesRatesHistory()
+    {
+        return await Mediator.Send(new GetCurrenciesRatesHistory.Query());
+    }
 }
