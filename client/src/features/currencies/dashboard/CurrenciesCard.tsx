@@ -3,17 +3,28 @@ import { Box, Button, Card, CardActions, CardContent, CardMedia, Typography } fr
 type Props = {
     currency: Currency
     currencyLiveRate?: CurrencyLiveRate
+    currenciesRatesHistory: CurrencyRateHistory[]
 }
 
-export default function CurrenciesCard({currency, currencyLiveRate}: Props) {
+export default function CurrenciesCard({currency, currencyLiveRate, currenciesRatesHistory}: Props) {
     const formattedRate = currencyLiveRate?.rate !== undefined ? Number(currencyLiveRate.rate).toFixed(4) : "-";
-    const formattedDate = currencyLiveRate?.date ? new Date(currencyLiveRate.date).toLocaleDateString("pl-PL") : "-";
+    const formattedDate = currencyLiveRate?.date ? new Date(currencyLiveRate.date).toLocaleString("pl-PL") : "-";
+    const lastExchangeRateFromHistory = currenciesRatesHistory.at(-1);
+    const difference = currencyLiveRate?.rate !== undefined && lastExchangeRateFromHistory?.rate !== undefined 
+        ? (currencyLiveRate?.rate - lastExchangeRateFromHistory?.rate) / lastExchangeRateFromHistory?.rate * 100 : undefined;
+    const formattedDifference = difference?.toLocaleString('pl-PL', {
+        maximumFractionDigits: 6,
+        signDisplay: 'exceptZero'
+    });
+
+    const differenceColor = difference === undefined || difference === 0 ? 'text.secondary'
+        : difference > 0 ? 'success.main' : 'error.main'
 
     return (
         <Card sx={{
             width: 400,
             borderRadius: 10, 
-            background: '#e2e8f071', 
+            background: '#e2e8f027', 
             display: 'flex', 
             justifyContent: "space-between",
             alignItems: "stretch",
@@ -35,6 +46,7 @@ export default function CurrenciesCard({currency, currencyLiveRate}: Props) {
                         <Typography variant="subtitle1">{currency.shortcut}</Typography>
                         <Typography variant="body2">Rate: {formattedRate}</Typography>
                         <Typography variant="body2">Rate from: {formattedDate}</Typography>
+                        <Typography variant="body2" sx={{color: differenceColor, fontWeight: 'bold', fontSize: '1.25rem'}}>{formattedDifference}%</Typography>
                     </CardContent>
 
                     <CardActions sx={{display: 'flex', justifyContent: 'space-between', pb: 2}}>
