@@ -3,7 +3,7 @@ import axios from "axios";
 import { useEffect, useState } from "react"
 import NavBar from "./NavBar";
 import CurrenciesDashboard from "../../features/currencies/dashboard/CurrenciesDashboard";
-import { useCurrencies } from "../../lib/types/hooks/useCurrencies";
+import { useCurrencies } from "../../lib/hooks/useCurrencies";
 
 function App() {
 
