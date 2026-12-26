@@ -3,18 +3,11 @@ import axios from "axios";
 import { useEffect, useState } from "react"
 import NavBar from "./NavBar";
 import CurrenciesDashboard from "../../features/currencies/dashboard/CurrenciesDashboard";
-import { useQuery } from "@tanstack/react-query";
+import { useCurrencies } from "../../lib/types/hooks/useCurrencies";
 
 function App() {
 
-  const {data: currencies, isPending} = useQuery({
-    queryKey: ['currencies'],
-    queryFn: async () => {
-      const response = await axios.get<Currency[]>('https://localhost:5001/api/currencies');
-      return response.data;
-    }
-  })
-
+  const {currencies, isPending} = useCurrencies();
   const [currenciesLiveRates, setCurrenciesLiveRates] = useState<CurrencyLiveRate[]>([]);
   const [currenciesRatesHistory, setCurrenciesRatesHistory] = useState<CurrencyRateHistory[]>([]);
 
