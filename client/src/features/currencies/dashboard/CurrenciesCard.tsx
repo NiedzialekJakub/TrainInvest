@@ -42,17 +42,23 @@ export default function CurrenciesCard({currency, currencyLiveRate, currenciesRa
                     ml: 3
                     }}>
                     <CardContent >
-                        <Typography noWrap variant="h5">{currency.name}</Typography>
-                        <Typography variant="subtitle1">{currency.shortcut}</Typography>
-                        <Typography variant="body2">Rate: {formattedRate}</Typography>
-                        <Typography variant="body2">Rate from: {formattedDate}</Typography>
+                        <Typography noWrap variant="h5"sx={{fontWeight: 'bold', fontSize: '1.25rem'}}>{currency.name}</Typography>
+                        <Typography variant="subtitle1"sx={{fontWeight: 'bold'}}>{currency.shortcut}</Typography>
+                        <Typography variant="body2" sx={{fontWeight: 'bold'}}>Rate: {formattedRate}</Typography>
+                        <Typography variant="body2" sx={{fontWeight: 'bold'}}>Rate from: {formattedDate}</Typography>
                         <Typography variant="body2" sx={{color: differenceColor, fontWeight: 'bold', fontSize: '1.25rem'}}>{formattedDifference}%</Typography>
                     </CardContent>
 
                     <CardActions sx={{display: 'flex', justifyContent: 'space-between', pb: 2}}>
                         <Button 
                         size="medium" 
-                        sx={{background: '#ae2168', color: 'white', border: "1px solid #18181b", borderWidth: 3, borderRadius: 7}}>
+                        sx={{
+                            background: '#ae2168', 
+                            color: 'white', 
+                            border: "1px solid #18181b", 
+                            borderWidth: 3, 
+                            borderRadius: 7, 
+                            fontWeight: 'bold'}}>
                             Show Details
                             </Button>
                     </CardActions>

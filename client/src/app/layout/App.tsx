@@ -1,20 +1,22 @@
-import { Box, Container, CssBaseline} from "@mui/material";
+import { Box, Container, CssBaseline, Typography} from "@mui/material";
 import axios from "axios";
 import { useEffect, useState } from "react"
 import NavBar from "./NavBar";
 import CurrenciesDashboard from "../../features/currencies/dashboard/CurrenciesDashboard";
+import { useQuery } from "@tanstack/react-query";
 
 function App() {
 
-  const [currencies, setCurrencies] = useState<Currency[]>([]);
+  const {data: currencies, isPending} = useQuery({
+    queryKey: ['currencies'],
+    queryFn: async () => {
+      const response = await axios.get<Currency[]>('https://localhost:5001/api/currencies');
+      return response.data;
+    }
+  })
+
   const [currenciesLiveRates, setCurrenciesLiveRates] = useState<CurrencyLiveRate[]>([]);
   const [currenciesRatesHistory, setCurrenciesRatesHistory] = useState<CurrencyRateHistory[]>([]);
-
-  useEffect(() => {
-    axios.get<Currency[]>('https://localhost:5001/api/currencies')
-      .then(response => setCurrencies(response.data))
-      .catch(error => console.error('Error fetching currencies:', error));
-  }, []);
 
   useEffect(() => {
     axios.get<CurrencyLiveRate[]>('https://localhost:5001/api/currencieslive')
@@ -33,11 +35,15 @@ function App() {
     <CssBaseline/>
       <NavBar/>
       <Container maxWidth='xl' sx={{mt: 3, ml: 2, mr: 1}}>
-        <CurrenciesDashboard 
-        currencies={currencies} 
-        currenciesLiverates={currenciesLiveRates} 
-        currenciesRatesHistory={currenciesRatesHistory}
-        />
+        {!currencies || isPending ? (
+          <Typography>Loading...</Typography> ) : (
+            <CurrenciesDashboard 
+              currencies={currencies} 
+              currenciesLiverates={currenciesLiveRates} 
+              currenciesRatesHistory={currenciesRatesHistory}
+            />
+          )}
+        
       </Container>
     </Box>
   )
