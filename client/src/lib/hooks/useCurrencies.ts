@@ -1,9 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
 import agent from "../api/agent";
 
 export const useCurrencies = () => {
-    const {data: currencies, isPending} = useQuery({
+    const {data: currencies, isPending, isError} = useQuery({
     queryKey: ['currencies'],
     queryFn: async () => {
       const response = await agent.get<Currency[]>('/currencies')
@@ -11,5 +10,29 @@ export const useCurrencies = () => {
     }
   })
 
-  return {currencies, isPending}
+  return {currencies, isPending, isError}
+}
+
+export const useLiveCurrencies = () => {
+  const {data: currenciesLiveRates = []} = useQuery({
+    queryKey: ['currenciesLiveRates'],
+    queryFn: async () => {
+      const response = await agent.get<CurrencyLiveRate[]>('/currencieslive')
+      return response.data;
+    }
+  })
+
+  return {currenciesLiveRates};
+}
+
+export const useHistoryCurrencies = () => {
+  const {data: currenciesRatesHistory = []} = useQuery({
+    queryKey: ['currenciesRatesHistory'],
+    queryFn: async () => {
+      const response = await agent.get<CurrencyRateHistory[]>('/currencieshistory')
+      return response.data;
+    }
+  })
+
+  return {currenciesRatesHistory};
 }
