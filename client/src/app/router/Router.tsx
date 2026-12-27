@@ -12,7 +12,7 @@ export const router = createBrowserRouter([
         children: [
             {path: '', element: <HomePage/>},
             {path: 'currencies', element: <CurrenciesDashboard/>},
-            {path: 'currenciesDetails', element: <CurrenciesDetails/>},
+            {path: 'currencies/:id', element: <CurrenciesDetails/>},
             {path: 'wallet', element: <Wallet/>}
         ]
     }

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import agent from "../api/agent";
 
-export const useCurrencies = () => {
+export const useCurrencies = (id?: string) => {
     const {data: currencies} = useQuery({
     queryKey: ['currencies'],
     queryFn: async () => {
@@ -10,7 +10,16 @@ export const useCurrencies = () => {
     }
   })
 
-  return {currencies}
+  const {data: currency} = useQuery({
+    queryKey: ['currency', id],
+    queryFn: async () => {
+      const response = await agent.get<Currency>(`/currencies/${id}`);
+      return response.data;
+    },
+    enabled: !!id
+  })
+
+  return {currencies, currency}
 }
 
 export const useLiveCurrencies = () => {
@@ -25,7 +34,7 @@ export const useLiveCurrencies = () => {
   return {currenciesLiveRates};
 }
 
-export const useHistoryCurrencies = () => {
+export const useHistoryCurrencies = (id?: string) => {
   const {data: currenciesRatesHistory = []} = useQuery({
     queryKey: ['currenciesRatesHistory'],
     queryFn: async () => {
@@ -34,5 +43,14 @@ export const useHistoryCurrencies = () => {
     }
   })
 
-  return {currenciesRatesHistory};
+  const {data: currencyRatesHistory = []} = useQuery({
+    queryKey: ['currencyRatesHistory', id],
+    queryFn: async () => {
+      const response = await agent.get<CurrencyRateHistory[]>(`/currencieshistory/${id}`);
+      return response.data;
+    },
+    enabled: !!id
+  })
+
+  return {currenciesRatesHistory, currencyRatesHistory};
 }
