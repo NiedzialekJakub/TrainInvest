@@ -1,5 +1,5 @@
-import { Group } from "@mui/icons-material";
-import { Box, AppBar, Toolbar, Typography, Button, Container } from "@mui/material";
+import { Box, AppBar, Toolbar, Typography, Container, MenuList, MenuItem } from "@mui/material";
+import { NavLink } from "react-router";
 
 export default function NavBar() {
   return (
@@ -7,25 +7,17 @@ export default function NavBar() {
       <AppBar position="static" sx={{backgroundImage: 'linear-gradient(135deg, #731845, #ae2168 69%, #ec4899 89%)'}}>
         <Container maxWidth='xl'>
             <Toolbar sx={{display: 'flex', justifyContent: 'space-between'}}>
-                <Box sx={{display: 'flex', alignItems: 'center', gap: 2}}>
-                    <Group fontSize="large" />
-                    <Typography variant="h4" component='div' sx={{fontWeight: 'bold'}}>
-                        Train Invest
-                    </Typography>
-                </Box>
-                
-                <Box sx={{display: 'flex', gap: 2}}>
-                    <Button sx={{fontSize: '1.2rem', color: 'white', fontWeight: 'bold'}}>
-                        Currencies
-                    </Button>
-                    <Button sx={{fontSize: '1.2rem', color: 'white', fontWeight: 'bold'}}>
-                        About
-                    </Button>
-                    <Button sx={{fontSize: '1.2rem', color: 'white', fontWeight: 'bold'}}>
-                        Contact
-                    </Button>
-                </Box>
-                <Button size="large" variant="contained" color="warning">Wallet</Button>
+                <MenuList sx={{display: 'flex', padding: 0, gap: 50}}>
+                    <MenuItem component={NavLink} to='/' sx={{display: 'flex', alignItems: 'center', gap: 2}}>
+                        <Typography variant="h4" sx={{fontWeight: 'bold'}}>Home</Typography>
+                    </MenuItem>
+                    <MenuItem component={NavLink} to='/currencies' sx={{display: 'flex', alignItems: 'center', gap: 2}}>
+                        <Typography variant="h4" sx={{fontWeight: 'bold'}}>Currencies</Typography>
+                    </MenuItem>
+                    <MenuItem component={NavLink} to='/wallet' sx={{display: 'flex', alignItems: 'center', gap: 2}}>
+                        <Typography variant="h4" sx={{fontWeight: 'bold'}}>Wallet</Typography>
+                    </MenuItem>
+                </MenuList>
             </Toolbar>
         </Container>
       </AppBar>
