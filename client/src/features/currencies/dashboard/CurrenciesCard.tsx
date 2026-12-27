@@ -1,4 +1,5 @@
 import { Box, Button, Card, CardActions, CardContent, CardMedia, Typography } from "@mui/material"
+import { Link } from "react-router"
 
 type Props = {
     currency: Currency
@@ -50,7 +51,8 @@ export default function CurrenciesCard({currency, currencyLiveRate, currenciesRa
                     </CardContent>
 
                     <CardActions sx={{display: 'flex', justifyContent: 'space-between', pb: 2}}>
-                        <Button 
+                        <Button
+                        component={Link} to={`/currencies/${currency.id}`}
                         size="medium" 
                         sx={{
                             background: '#ae2168', 
