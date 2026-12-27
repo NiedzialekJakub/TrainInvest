@@ -1,43 +1,31 @@
-import { Box, Container, CssBaseline} from "@mui/material";
-import axios from "axios";
-import { useEffect, useState } from "react"
+import { Box, Container, CssBaseline, Typography} from "@mui/material";
 import NavBar from "./NavBar";
 import CurrenciesDashboard from "../../features/currencies/dashboard/CurrenciesDashboard";
+import { useCurrencies, useHistoryCurrencies, useLiveCurrencies } from "../../lib/hooks/useCurrencies";
 
 function App() {
 
-  const [currencies, setCurrencies] = useState<Currency[]>([]);
-  const [currenciesLiveRates, setCurrenciesLiveRates] = useState<CurrencyLiveRate[]>([]);
-  const [currenciesRatesHistory, setCurrenciesRatesHistory] = useState<CurrencyRateHistory[]>([]);
-
-  useEffect(() => {
-    axios.get<Currency[]>('https://localhost:5001/api/currencies')
-      .then(response => setCurrencies(response.data))
-      .catch(error => console.error('Error fetching currencies:', error));
-  }, []);
-
-  useEffect(() => {
-    axios.get<CurrencyLiveRate[]>('https://localhost:5001/api/currencieslive')
-      .then(response => setCurrenciesLiveRates(response.data))
-      .catch(error => console.error('Error fetching live rates: ', error));
-  }, []);
-
-  useEffect(() => {
-    axios.get<CurrencyRateHistory[]>('https://localhost:5001/api/currencieshistory')
-      .then(response => setCurrenciesRatesHistory(response.data))
-      .catch(error => console.error('Error fetching rates history: ', error));
-  }, []);
+  const {currencies, isPending, isError} = useCurrencies();
+  const {currenciesLiveRates} = useLiveCurrencies();
+  const {currenciesRatesHistory} = useHistoryCurrencies();
 
   return (
     <Box sx={{bgcolor: '#18181b'}}>
     <CssBaseline/>
       <NavBar/>
       <Container maxWidth='xl' sx={{mt: 3, ml: 2, mr: 1}}>
-        <CurrenciesDashboard 
-        currencies={currencies} 
-        currenciesLiverates={currenciesLiveRates} 
-        currenciesRatesHistory={currenciesRatesHistory}
-        />
+            {isPending ? (
+              <Typography>Loading...</Typography>
+            ) : isError || !currencies ? (
+              <Typography color="error">Error during downloading currencies</Typography>
+            ) : (
+            <CurrenciesDashboard 
+              currencies={currencies} 
+              currenciesLiveRates={currenciesLiveRates} 
+              currenciesRatesHistory={currenciesRatesHistory}
+            />
+          )}
+        
       </Container>
     </Box>
   )

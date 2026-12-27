@@ -3,17 +3,17 @@ import CurrenciesList from "./CurrenciesList";
 
 type Props = {
     currencies: Currency[]
-    currenciesLiverates: CurrencyLiveRate[]
+    currenciesLiveRates: CurrencyLiveRate[]
     currenciesRatesHistory: CurrencyRateHistory[]
 }
 
-export default function CurrenciesDashboard({currencies, currenciesLiverates, currenciesRatesHistory}: Props) {
+export default function CurrenciesDashboard({currencies, currenciesLiveRates, currenciesRatesHistory}: Props) {
   return (
     <Grid container>
         <Grid size={12}>
             <CurrenciesList 
             currencies={currencies} 
-            currenciesLiveRates={currenciesLiverates} 
+            currenciesLiveRates={currenciesLiveRates} 
             currenciesRatesHistory={currenciesRatesHistory}
             />
         </Grid>
