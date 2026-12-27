@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import agent from "../api/agent";
 
 export const useCurrencies = () => {
-    const {data: currencies, isPending, isError} = useQuery({
+    const {data: currencies} = useQuery({
     queryKey: ['currencies'],
     queryFn: async () => {
       const response = await agent.get<Currency[]>('/currencies')
@@ -10,7 +10,7 @@ export const useCurrencies = () => {
     }
   })
 
-  return {currencies, isPending, isError}
+  return {currencies}
 }
 
 export const useLiveCurrencies = () => {

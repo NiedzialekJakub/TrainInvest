@@ -1,17 +1,16 @@
 import { Box } from "@mui/material"
 import CurrenciesCard from "./CurrenciesCard"
+import { useCurrencies, useHistoryCurrencies, useLiveCurrencies } from "../../../lib/hooks/useCurrencies"
 
-type Props = {
-    currencies: Currency[]
-    currenciesLiveRates: CurrencyLiveRate[]
-    currenciesRatesHistory: CurrencyRateHistory[]
-}
+export default function CurrenciesList() {
 
-export default function CurrenciesList({currencies, currenciesLiveRates, currenciesRatesHistory}: Props) {
+    const {currencies} = useCurrencies();
+    const {currenciesLiveRates} = useLiveCurrencies();
+    const {currenciesRatesHistory} = useHistoryCurrencies();
 
     return (
         <Box sx={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', columnGap: 18, rowGap: 3}}>
-            {currencies.map(currency =>(
+            {currencies?.map(currency =>(
                 <CurrenciesCard 
                     key={currency.id} 
                     currency={currency}
